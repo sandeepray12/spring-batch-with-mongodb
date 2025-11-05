@@ -36,7 +36,7 @@ public class BatchConfig {
     private final MongoTemplate mongoTemplate;
 
     /**
-     * ✅ Mongo → CSV
+     *  Mongo → CSV
      */
     @Bean
     public MongoCursorItemReader<User> mongoReader() {
@@ -45,7 +45,7 @@ public class BatchConfig {
                 .template(mongoTemplate)
                 .collection("user")
                 .targetType(User.class)
-                .sorts(Map.of("_id", Sort.Direction.ASC))
+                .sorts(Map.of("_id", Sort.Direction.DESC))
                 .jsonQuery("{}")
                 .build();
     }
@@ -69,7 +69,6 @@ public class BatchConfig {
     }
 
     @Bean
-    @Primary
     public Step exportStep() {
         return new StepBuilder("exportStep", jobRepository)
                 .<User, User>chunk(50, platformTransactionManager)
@@ -79,6 +78,7 @@ public class BatchConfig {
     }
 
     @Bean
+    @Primary
     public Job exportJob() {
         return new JobBuilder("mongoToCsvJob", jobRepository)
                 .start(exportStep())
@@ -86,7 +86,7 @@ public class BatchConfig {
     }
 
     /**
-     * ✅ CSV → Mongo
+     *  CSV → Mongo
      */
     @Bean
     public FlatFileItemReader<User> csvReader() {
@@ -98,6 +98,7 @@ public class BatchConfig {
                 .fieldSetMapper(new BeanWrapperFieldSetMapper<>() {{
                     setTargetType(User.class);
                 }})
+                .linesToSkip(1)
                 .build();
     }
 
