@@ -7,6 +7,7 @@ import org.springframework.batch.core.launch.JobLauncher;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.data.mongodb.core.mapping.RangeEncrypted;
 
 @SpringBootApplication
 @RequiredArgsConstructor
@@ -14,10 +15,9 @@ public class SpringBatchWithMongoApplication implements CommandLineRunner {
     private final JobLauncher jobLauncher;
     private final Job exportJob;
     private final Job importJob;
-
-    public static void main(String[] args) {
-        SpringApplication.run(SpringBatchWithMongoApplication.class, args);
-    }
+	public static void main(String[] args) {
+		SpringApplication.run(SpringBatchWithMongoApplication.class, args);
+	}
 
     @Override
     public void run(String... args) throws Exception {
